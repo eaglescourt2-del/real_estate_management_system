@@ -7,7 +7,7 @@ async function main() {
   console.log(`[EmbeddedPostgres] Database directory: ${dbDir}`);
 
   const PORT = 15432;
-
+  const pgVersionFile = path.join(dbDir, 'PG_VERSION');
   const isAlreadyInitialised = fs.existsSync(pgVersionFile);
 
   const pg = new EmbeddedPostgres({
